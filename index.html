@@ -11,7 +11,7 @@
   </head>
   <body>
     <canvas id="sky" aria-label="Drone light show"></canvas>
-    <audio src="./audio.mp3" autoplay></audio>
+    <audio id="music" src="./audio.mp3" autoplay></audio>
     <!-- Shown only when there is no photo -->
     <div id="welcome" hidden>
       <h1>Drone Show Portrait</h1>
@@ -90,18 +90,34 @@
     <script>
       (() => {
         const music = document.getElementById("music");
-        const events = ["pointerdown", "click", "touchend", "keydown"];
-        // Try to play; once it works, stop listening
-        const start = () =>
-          music.play().then(
-            () =>
-              events.forEach((e) => window.removeEventListener(e, start, true)),
-            () => {
-              /* blocked: wait for the next click or key */
-            },
-          );
-        events.forEach((e) => window.addEventListener(e, start, true));
-        start();
+
+        music.volume = 0.7;
+
+        // Try autoplay when website loads
+        const playMusic = async () => {
+          try {
+            await music.play();
+
+            console.log("Music started!");
+
+            // Remove event listeners after successful playback
+            ["touchstart", "pointerdown", "click", "keydown"].forEach(
+              (event) => {
+                document.removeEventListener(event, playMusic, true);
+              },
+            );
+          } catch (error) {
+            console.log("Autoplay blocked. Waiting for user interaction.");
+          }
+        };
+
+        // Try automatic playback
+        playMusic();
+
+        // Play after first user interaction if autoplay is blocked
+        ["touchstart", "pointerdown", "click", "keydown"].forEach((event) => {
+          document.addEventListener(event, playMusic, true);
+        });
       })();
     </script>
     <script src="photo.js"></script>
