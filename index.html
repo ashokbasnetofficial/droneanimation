@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Drone show</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-label="Drone light show"></canvas>
+    <audio src="./audio.mp3" autoplay></audio>
+    <!-- Shown only when there is no photo -->
+    <div id="welcome" hidden>
+      <h1>Drone Show Portrait</h1>
+      <p>
+        Turn a photo into a drone light show. The photo stays on your computer.
+      </p>
+      <input
+        id="welcome-name"
+        type="text"
+        maxlength="24"
+        placeholder="Name (optional)"
+        aria-label="Name (optional)"
+      />
+      <button id="welcome-choose" type="button">Choose a photo</button>
+      <small>or drop one anywhere on this page</small>
+    </div>
+
+    <div id="message" role="status" hidden></div>
+
+    <nav id="bar" aria-label="Show controls">
+      <button
+        id="btn-photo"
+        type="button"
+        title="Choose a photo (U)"
+        aria-label="Choose a photo (U)"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"
+          />
+        </svg>
+      </button>
+      <button
+        id="btn-name"
+        type="button"
+        title="Change the name (N)"
+        aria-label="Change the name (N)"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z" />
+        </svg>
+      </button>
+      <button
+        id="btn-replay"
+        type="button"
+        title="Replay (R)"
+        aria-label="Replay (R)"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"
+          />
+        </svg>
+      </button>
+      <button
+        id="btn-save"
+        type="button"
+        title="Save picture (S)"
+        aria-label="Save picture (S)"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+        </svg>
+      </button>
+      <button
+        id="btn-sound"
+        type="button"
+        title="Turn sound on (M)"
+        aria-label="Turn sound on (M)"
+      >
+        <svg viewBox="0 0 24 24"><path id="sound-icon" d="" /></svg>
+      </button>
+    </nav>
+
+    <input id="file" type="file" accept="image/*" hidden />
+
+    <script src="photo.js"></script>
+    <script src="drone-show.js"></script>
+  </body>
+</html>
