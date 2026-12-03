@@ -87,7 +87,23 @@
     </nav>
 
     <input id="file" type="file" accept="image/*" hidden />
-
+    <script>
+      (() => {
+        const music = document.getElementById("music");
+        const events = ["pointerdown", "click", "touchend", "keydown"];
+        // Try to play; once it works, stop listening
+        const start = () =>
+          music.play().then(
+            () =>
+              events.forEach((e) => window.removeEventListener(e, start, true)),
+            () => {
+              /* blocked: wait for the next click or key */
+            },
+          );
+        events.forEach((e) => window.addEventListener(e, start, true));
+        start();
+      })();
+    </script>
     <script src="photo.js"></script>
     <script src="drone-show.js"></script>
   </body>
